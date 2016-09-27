@@ -2,9 +2,7 @@
 _Symantec End Point Management, Patch Management automation tool_
 
 Author: Mina Gerges
-
 Official repository: https://github.com/minagerges/AutoPatcher
-
 Copyright (c) 2016, Mina Gerges
 
 __Requirements:__
