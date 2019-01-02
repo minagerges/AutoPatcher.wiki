@@ -1,6 +1,6 @@
 # User interface:
 
-##1. Configuration tab
+## 1. Configuration tab
 
 ### Bulletins  
 _This section filters bulletins and updates selected for staging, distribution and cleaning._  
@@ -46,13 +46,13 @@ Prefix)_.
 * **Use internal cleaning task:** If checked, forces packages delete / reloaction and does not register "Package Integrity Check" task instance.
 
  
-##2. Run tab
+## 2. Run tab
 **Run** _(button)_: Start AutoPatcher operation based on the current configuration set by user interface.  
 **Cancel** _(button)_: Stop the current running Autopatcher operation, does not revert back any changes.  
 **StdOut** _(box)_: Displays important AutoPatcher messages, for detailed logging check SMP verbose level logs.  
  
 
-##3. Bulletins tab (Reports)
+## 3. Bulletins tab (Reports)
 **Load All Bulletins Details** _(Button)_: Load All bulletins / updates details, required only once after application start. Note that Running AutoPatcher operation performs the same as a first step, however this information is loaded only once and then cached to memory.  
 
 **After all bulletins details load,displays detailed information for:**
@@ -66,7 +66,7 @@ Prefix)_.
 
 ## Menu items
 
-###File
+### File
 **Open:** Open saved AutoPatcher configuration file.  
 **Save:** Save current user interface configuration to AutoPatcher configuration file.
 
@@ -77,8 +77,10 @@ Prefix)_.
 **Cancel:** Stop the current running Autopatcher operation, does not revert back any changes.  
 **Save StdOut to file:** Save the contents of StdOut box to a text file.  
 **Clear StdOut:** Clears all text in StdOut box.  
+**Install reports:** Installs an additional report, with similar view to AutoPatcher's Bullitins tab.  
+-  Report path: _Reports, Software, Patch Management, "All Bulletins detailed information"_
  
-###Help
+### Help
 **View Help"** Displays this help text.  
 **About"** Displays application's version and disclaimer.  
 
@@ -92,3 +94,35 @@ If "quiet" is not supplied, a console window will be opened, and the application
 
 **NB.: Other CLI parameters are depricated, not**
 **full and not supported.**
+
+
+***
+
+# Additional settings in Windows registry:
+
+**Registry key:** HKLM\Software\Altiris\AutoPatcher
+
++ **MutexTimeout** _(DWORD), default 90_
+
+	Timeout in minutes to wait for another running Autopatcher process to finish, before starting current instance.
+
++ **SQLCommandTimeout** _(DWORD), default 300_
+
+	SQL command timeout in seconds
+
++ **AutoUpdate** _(DWORD), default 1_
+
+	Auto update "Autopatcher", whenever a newer version is published.
+
++ **DownloadTaskTimeout** _(DWORD), default 0_
+
+	Download task timeout in minutes.
+
++ **ForceDeletePackages** _(DWORD), default 0_
+
+	Force manual delete packages with disabled Bulletins with no policies.
+
++ **SkipIntegrityCheck** _(DWORD), default 0_
+
+	Skip running PackageIntegrityCheck.
+
